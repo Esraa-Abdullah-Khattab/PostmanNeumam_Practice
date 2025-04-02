@@ -21,6 +21,9 @@ jobs:
 
       - name: Install Newman
         run: npm install -g newman
+        
+      - name: Install Newman HtmlExtra Report
+        run: npm install -g newman-reporter-htmlextra
 
       - name: Run Postman Collection with Data File
         run: |
