@@ -1,33 +1,35 @@
-name: Postman Tests
+name: Run Newman Tests
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
+on: [push]
 
 jobs:
-  test:
+  newman:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout code
         uses: actions/checkout@v2
 
-      - name: Set Up Node.js
+      - name: Install Node.js
         uses: actions/setup-node@v2
         with:
-          node-version: '16'
+          node-version: '16'  # Ensure you're using Node.js version 16 or higher
 
       - name: Install Newman
-        run: npm install -g newman
-        
-      - name: Install Newman HtmlExtra Report
-        run: npm install -g newman-reporter-htmlextra
+        run: npm install -g newman newman-reporter-htmlextra
 
-      - name: Run Postman Collection with Data File
+      - name: Run Newman Tests
         run: |
-          newman run ./restful_booker_collection.json -e ./test_environment.json -d ./data.json -r htmlextra --reporter-htmlextra-export ./report.html --reporter-htmlextra-browserTitle "Restful Booker HtmlExtra Report" --reporter-htmlextra-titleSize 4 --reporter-htmlextra-title "Restful Booker Testing Report"
+          newman run ./restful_booker_collection.json -e ./test_environment.json -d ./data.json -r htmlextra --reporter-htmlextra-export ./report.html --reporter-htmlextra-browserTitle "Restful Booker HtmlExtra Report" --reporter-htmlextra-titleSize 4 --reporter-htmlextra-title "Restful Booker Testing Report" 
+          
+      - name: Check if report exists
+        run: |
+          if [ -f ./report.html ]; then
+            echo "Report generated successfully."
+          else
+            echo "Report not found!"
+            exit 1
+          fi
 
       - name: Upload Report
         uses: actions/upload-artifact@v2
