@@ -1,0 +1,27 @@
+name: Postman Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v2
+
+      - name: Set Up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '14'
+
+      - name: Install Newman
+        run: npm install -g newman
+
+      - name: Run Postman Collection with Data File
+        run: |
+          newman run ./restful_booker_collection.json -e ./test_environment.json -d ./data.json -r htmlextra --reporter-htmlextra-export ./postmanPractice" --reporter-htmlextra-browserTitle "Restful Booker HtmlExtra Report" --reporter-htmlextra-titleSize 4 --reporter-htmlextra-title "Restful Booker Testing Report"
