@@ -1,0 +1,12 @@
+[
+   {
+      "totalprice": 1800,
+      "depositpaid":false,
+      "additionalneeds": "Lunch"
+   },
+   {
+      "totalprice": 2000,
+      "depositpaid":true,
+      "additionalneeds" : "WIFI"
+   }
+]
