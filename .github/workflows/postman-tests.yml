@@ -1,6 +1,11 @@
 name: Run Newman Tests
-
-on: [push]
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Select the branch to run the workflow'
+        required: true
+        default: 'main'
 
 jobs:
   newman:
